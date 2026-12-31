@@ -41,7 +41,7 @@ function Login() {
 
   function handleGoogleLogin() {
     const apiBaseUrl = (
-      import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'
+      import.meta.env.VITE_API_BASE_URL || 'https://hyrvoai.onrender.com'
     ).replace(/\/$/, '');
     window.location.href =
       `${apiBaseUrl}/oauth2/authorization/google`;
@@ -49,7 +49,7 @@ function Login() {
 
   function handleLinkedInLogin() {
     const apiBaseUrl = (
-      import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'
+      import.meta.env.VITE_API_BASE_URL || 'https://hyrvoai.onrender.com'
     ).replace(/\/$/, '');
     window.location.href =
       `${apiBaseUrl}/oauth2/authorization/linkedin`;

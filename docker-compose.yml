@@ -14,7 +14,7 @@ services:
       LINKEDIN_CLIENT_ID: ${LINKEDIN_CLIENT_ID:-}
       LINKEDIN_CLIENT_SECRET: ${LINKEDIN_CLIENT_SECRET:-}
       OAUTH_DEFAULT_COMPANY_SLUG: ${OAUTH_DEFAULT_COMPANY_SLUG:-hyrvoai-demo}
-      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5173}
+      FRONTEND_URL: ${FRONTEND_URL:-https://hyrvo-ai.vercel.app}
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-replace-with-your-openrouter-api-key}
       OPENROUTER_BASE_URL: ${OPENROUTER_BASE_URL:-https://openrouter.ai/api/v1}
       OPENROUTER_CHAT_MODEL: ${OPENROUTER_CHAT_MODEL:-openai/gpt-4o-mini}
@@ -26,7 +26,7 @@ services:
     build:
       context: ./frontend
       args:
-        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8080}
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-https://hyrvoai.onrender.com}
         VITE_HYRVOAI_WIDGET_PUBLIC_KEY: ${VITE_HYRVOAI_WIDGET_PUBLIC_KEY:-}
     container_name: hyrvoai-frontend
     restart: unless-stopped

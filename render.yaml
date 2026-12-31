@@ -24,7 +24,7 @@ services:
       - key: OAUTH_DEFAULT_COMPANY_SLUG
         value: hyrvoai-demo
       - key: FRONTEND_URL
-        sync: false
+        value: https://hyrvo-ai.vercel.app
       - key: OPENROUTER_API_KEY
         sync: false
       - key: OPENROUTER_BASE_URL

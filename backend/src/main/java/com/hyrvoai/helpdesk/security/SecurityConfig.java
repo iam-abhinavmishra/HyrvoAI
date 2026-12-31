@@ -39,7 +39,7 @@ public class SecurityConfig {
     private final OAuth2AuthenticationSuccessHandler
             oAuth2AuthenticationSuccessHandler;
 
-    @Value("${app.frontend.url:http://localhost:5173}")
+    @Value("${app.frontend.url:https://hyrvo-ai.vercel.app}")
     private String frontendUrl;
 
     public SecurityConfig(

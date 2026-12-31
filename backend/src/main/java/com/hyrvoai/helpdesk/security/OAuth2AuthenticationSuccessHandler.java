@@ -25,7 +25,7 @@ public class OAuth2AuthenticationSuccessHandler
     private final CompanyRepository companyRepository;
     private final JwtService jwtService;
 
-    @Value("${app.frontend.url:http://localhost:5173}")
+    @Value("${app.frontend.url:https://hyrvo-ai.vercel.app}")
     private String frontendUrl;
 
     @Value("${app.oauth.default-company-slug:}")
