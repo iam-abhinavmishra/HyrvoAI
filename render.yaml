@@ -35,3 +35,5 @@ services:
         value: openai/text-embedding-3-small
       - key: PORT
         value: 8080
+      - key: JAVA_TOOL_OPTIONS
+        value: -Djava.net.preferIPv4Stack=true
