@@ -12,6 +12,7 @@ public class DocumentResponse {
     private String version;
     private LocalDateTime uploadedAt;
     private boolean active;
+    private String accessLevel;
 
     public DocumentResponse() {
     }
@@ -24,7 +25,8 @@ public class DocumentResponse {
             String department,
             String version,
             LocalDateTime uploadedAt,
-            boolean active
+            boolean active,
+            String accessLevel
     ) {
         this.id = id;
         this.fileName = fileName;
@@ -34,6 +36,7 @@ public class DocumentResponse {
         this.version = version;
         this.uploadedAt = uploadedAt;
         this.active = active;
+        this.accessLevel = accessLevel;
     }
 
     public Long getId() {
@@ -66,5 +69,9 @@ public class DocumentResponse {
 
     public boolean isActive() {
         return active;
+    }
+
+    public String getAccessLevel() {
+        return accessLevel;
     }
 }

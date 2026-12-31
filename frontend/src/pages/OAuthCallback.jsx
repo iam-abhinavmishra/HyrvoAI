@@ -1,15 +1,25 @@
 import { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 
+/* eslint-disable react-hooks/set-state-in-effect */
+
 function OAuthCallback() {
   const { login } = useAuth();
-  const [error, setError] = useState('');
+  const [error, setError] = useState(() => {
+    const hash = window.location.hash;
+    if (!hash) return 'No authentication token was received.';
+
+    const params = new URLSearchParams(hash.substring(1));
+    if (!params.get('token')) return 'Authentication failed.';
+    return '';
+  });
 
   useEffect(() => {
+    if (error) return;
+
     const hash = window.location.hash;
 
     if (!hash) {
-      setError('No authentication token was received.');
       return;
     }
 
@@ -17,7 +27,6 @@ function OAuthCallback() {
     const token = params.get('token');
 
     if (!token) {
-      setError('Authentication failed.');
       return;
     }
 
@@ -55,7 +64,7 @@ function OAuthCallback() {
       console.error(err);
       setError('Invalid authentication response.');
     }
-  }, [login]);
+  }, [login, error]);
 
   if (error) {
     return (

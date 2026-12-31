@@ -46,46 +46,11 @@ public class RagService {
                         conversationHistory
                 );
 
-        System.out.println();
-        System.out.println("========== RAG DEBUG ==========");
-        System.out.println("Original question: " + question);
-        System.out.println("Search query: " + searchQuery);
-        System.out.println("================================");
-
         List<Document> relevantDocuments =
                 retrievalService.search(
                         searchQuery,
                         user
                 );
-
-        System.out.println(
-                "Retrieved documents: "
-                        + relevantDocuments.size()
-        );
-
-        for (Document document : relevantDocuments) {
-
-            System.out.println("--------------------------------");
-
-            System.out.println(
-                    "Document ID: "
-                            + document.getMetadata()
-                            .get("documentId")
-            );
-
-            System.out.println(
-                    "Chunk: "
-                            + document.getMetadata()
-                            .get("chunkIndex")
-            );
-
-            System.out.println(
-                    "Text:\n"
-                            + document.getText()
-            );
-        }
-
-        System.out.println("================================");
 
         if (relevantDocuments.isEmpty()) {
 

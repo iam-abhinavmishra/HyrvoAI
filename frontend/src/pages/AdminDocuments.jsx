@@ -11,6 +11,8 @@ import {
 } from '../services/api';
 
 
+/* eslint-disable react-hooks/set-state-in-effect, react-hooks/exhaustive-deps */
+
 function AdminDocuments() {
 
     const { user, token } = useAuth();

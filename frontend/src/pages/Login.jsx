@@ -40,13 +40,19 @@ function Login() {
   }
 
   function handleGoogleLogin() {
+    const apiBaseUrl = (
+      import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'
+    ).replace(/\/$/, '');
     window.location.href =
-      'http://localhost:8080/oauth2/authorization/google';
+      `${apiBaseUrl}/oauth2/authorization/google`;
   }
 
   function handleLinkedInLogin() {
+    const apiBaseUrl = (
+      import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'
+    ).replace(/\/$/, '');
     window.location.href =
-      'http://localhost:8080/oauth2/authorization/linkedin';
+      `${apiBaseUrl}/oauth2/authorization/linkedin`;
   }
 
   return (

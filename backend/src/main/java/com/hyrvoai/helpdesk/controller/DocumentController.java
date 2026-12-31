@@ -60,6 +60,12 @@ public class DocumentController {
                     defaultValue = "1.0")
             String version,
 
+            @RequestParam(
+                    value = "accessLevel",
+                    required = false,
+                    defaultValue = "EMPLOYEE")
+            String accessLevel,
+
             Authentication authentication
     ) throws IOException {
 
@@ -223,6 +229,8 @@ public class DocumentController {
                 user.getCompany()
         );
 
+        document.setAccessLevel(accessLevel);
+
         documentService.uploadDocument(
                 document
         );
@@ -279,7 +287,8 @@ public class DocumentController {
                                 document.getDepartment(),
                                 document.getVersion(),
                                 document.getUploadedAt(),
-                                document.isActive()
+                                document.isActive(),
+                                document.getAccessLevel()
                         )
                 )
                 .toList();

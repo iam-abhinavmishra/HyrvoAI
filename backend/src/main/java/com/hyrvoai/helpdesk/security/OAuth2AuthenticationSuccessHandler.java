@@ -2,6 +2,7 @@ package com.hyrvoai.helpdesk.security;
 
 import com.hyrvoai.helpdesk.entity.User;
 import com.hyrvoai.helpdesk.repository.UserRepository;
+import com.hyrvoai.helpdesk.repository.CompanyRepository;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -21,16 +22,22 @@ public class OAuth2AuthenticationSuccessHandler
         implements AuthenticationSuccessHandler {
 
     private final UserRepository userRepository;
+    private final CompanyRepository companyRepository;
     private final JwtService jwtService;
 
     @Value("${app.frontend.url:http://localhost:5173}")
     private String frontendUrl;
 
+    @Value("${app.oauth.default-company-slug:}")
+    private String defaultCompanySlug;
+
     public OAuth2AuthenticationSuccessHandler(
             UserRepository userRepository,
+            CompanyRepository companyRepository,
             JwtService jwtService
     ) {
         this.userRepository = userRepository;
+        this.companyRepository = companyRepository;
         this.jwtService = jwtService;
     }
 
@@ -115,6 +122,14 @@ public class OAuth2AuthenticationSuccessHandler
 
             user = existingUser.get();
 
+            if (user.getCompany() == null
+                    && defaultCompanySlug != null
+                    && !defaultCompanySlug.isBlank()) {
+
+                companyRepository.findBySlug(defaultCompanySlug.trim())
+                        .ifPresent(user::setCompany);
+            }
+
         } else {
 
             user = new User();
@@ -135,7 +150,12 @@ public class OAuth2AuthenticationSuccessHandler
              */
             user.setCompany(null);
 
-            user.setRole("USER");
+            if (defaultCompanySlug != null && !defaultCompanySlug.isBlank()) {
+                companyRepository.findBySlug(defaultCompanySlug.trim())
+                        .ifPresent(user::setCompany);
+            }
+
+            user.setRole("EMPLOYEE");
 
             /*
              * OAuth-only account:
@@ -182,6 +202,13 @@ public class OAuth2AuthenticationSuccessHandler
         }
 
         userRepository.save(user);
+
+        if (user.getCompany() == null) {
+            response.sendRedirect(
+                    frontendUrl + "/login?error=no_company"
+            );
+            return;
+        }
 
         String token =
                 jwtService.generateToken(

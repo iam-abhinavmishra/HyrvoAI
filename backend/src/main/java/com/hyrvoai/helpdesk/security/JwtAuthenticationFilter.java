@@ -1,5 +1,7 @@
 package com.hyrvoai.helpdesk.security;
 
+import com.hyrvoai.helpdesk.entity.User;
+import com.hyrvoai.helpdesk.repository.UserRepository;
 import io.jsonwebtoken.Claims;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -20,9 +22,14 @@ import java.util.List;
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtService jwtService;
+    private final UserRepository userRepository;
 
-    public JwtAuthenticationFilter(JwtService jwtService) {
+    public JwtAuthenticationFilter(
+            JwtService jwtService,
+            UserRepository userRepository
+    ) {
         this.jwtService = jwtService;
+        this.userRepository = userRepository;
     }
 
     @Override
@@ -51,6 +58,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String email = claims.getSubject();
         String role = claims.get("role", String.class);
 
+        User user = userRepository.findByEmail(email).orElse(null);
+        if (user == null || user.getCompany() == null) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+
+        role = user.getRole();
+
         SimpleGrantedAuthority authority =
                 new SimpleGrantedAuthority("ROLE_" + role);
 
@@ -72,25 +87,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         context.setAuthentication(authentication);
 
         SecurityContextHolder.setContext(context);
-
-        System.out.println("========== JWT DEBUG ==========");
-        System.out.println("Email: " + email);
-        System.out.println("Role from JWT: " + role);
-        System.out.println("Authority created: " + authority.getAuthority());
-        System.out.println("Authenticated: " + authentication.isAuthenticated());
-        System.out.println(
-                "Context authentication: "
-                        + SecurityContextHolder.getContext()
-                        .getAuthentication()
-                        .getName()
-        );
-        System.out.println(
-                "Context authorities: "
-                        + SecurityContextHolder.getContext()
-                        .getAuthentication()
-                        .getAuthorities()
-        );
-        System.out.println("================================");
 
         filterChain.doFilter(request, response);
     }
