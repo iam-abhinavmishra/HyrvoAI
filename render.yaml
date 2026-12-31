@@ -33,3 +33,5 @@ services:
         value: openai/gpt-4o-mini
       - key: OPENROUTER_EMBEDDING_MODEL
         value: openai/text-embedding-3-small
+      - key: PORT
+        value: 8080
